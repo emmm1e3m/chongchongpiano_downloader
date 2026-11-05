@@ -27,9 +27,9 @@ function updateCount() {
 
 async function saveDraft() {
   try {
-    await chrome.storage.local.set({ popupDraft: { version: 2, text: $('links').value, formats: formats() } });
+    await chrome.storage.local.set({ popupDraft: { formats: formats() } });
   } catch (error) {
-    notice(`无法保存输入：${error.message}`, true);
+    notice(`无法保存格式选项：${error.message}`, true);
   }
 }
 
@@ -139,7 +139,6 @@ function render(nextState) {
 $('links').addEventListener('input', () => {
   updateCount();
   notice();
-  void saveDraft();
 });
 for (const key of formatKeys) $(key).addEventListener('change', () => void saveDraft());
 $('detected-list').addEventListener('change', updateDetectedCount);
@@ -166,7 +165,6 @@ $('start').addEventListener('click', async () => {
   updateButtons();
   notice();
   try {
-    await saveDraft();
     const response = await chrome.runtime.sendMessage({ type: 'START', links, formats: selected });
     if (!response?.ok) throw new Error(response?.error || '任务创建失败，请重新打开插件后重试。');
     const current = await chrome.runtime.sendMessage({ type: 'GET_STATE' });
@@ -198,18 +196,12 @@ async function initialize() {
   try {
     const saved = await chrome.storage.local.get(['popupDraft', 'taskState']);
     if (saved.popupDraft) {
-      $('links').value = saved.popupDraft.text || '';
       for (const key of formatKeys) $(key).checked = saved.popupDraft.formats?.[key] ?? true;
     }
     await detectTabs();
-    // 旧版“获取已打开的曲谱”曾将标签页链接写进输入框；迁移时交给勾选列表管理。
-    if (saved.popupDraft && saved.popupDraft.version !== 2 && detectedLinks.length) {
-      const opened = new Set(detectedLinks.map((item) => item.url));
-      const entries = $('links').value.split(/\s+/u).filter(Boolean);
-      $('links').value = entries.filter((entry) => !opened.has(normalizeSupportedUrl(entry))).join('\n');
-      if ($('links').value !== saved.popupDraft.text) await saveDraft();
-    }
-    if (detectedLinks.length && !$('links').value.trim()) $('manual').open = false;
+    // 旧版草稿可能含有真实链接；只继承格式选项，输入框始终保持为空。
+    if (saved.popupDraft?.text) await saveDraft();
+    if (detectedLinks.length) $('manual').open = false;
     updateCount();
     if (saved.taskState) render(saved.taskState);
     const response = await chrome.runtime.sendMessage({ type: 'GET_STATE' });

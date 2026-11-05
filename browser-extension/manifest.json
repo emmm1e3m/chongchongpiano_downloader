@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "虫虫曲谱下载器",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "批量收集虫虫钢琴曲谱链接，导出五线谱、简谱 PDF 与 MIDI。",
   "minimum_chrome_version": "118",
   "permissions": ["tabs", "storage", "downloads", "debugger"],
