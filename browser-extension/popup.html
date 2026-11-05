@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>虫虫曲谱下载</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">曲谱收藏助手</p>
+        <div class="title-row">
+          <img src="icons/icon-48.png" width="30" height="30" alt="">
+          <h1>虫虫曲谱下载</h1>
+        </div>
+        <p class="intro">勾选已打开的曲谱，或手动粘贴链接。</p>
+      </header>
+
+      <section class="composer" aria-label="选择曲谱与保存格式">
+        <div id="detected" class="detected" hidden>
+          <div class="field-heading">
+            <h2>已打开的曲谱</h2>
+            <span id="detected-count" class="muted" aria-live="polite"></span>
+          </div>
+          <div id="detected-list" class="detected-list" role="group" aria-label="勾选要下载的曲谱"></div>
+        </div>
+
+        <details id="manual" class="manual" open>
+          <summary>手动输入链接 <span id="link-count" class="muted">0 首</span></summary>
+          <label id="links-label" class="sr-only" for="links">曲谱链接，每行一个</label>
+          <textarea id="links" rows="4" spellcheck="false" autocomplete="off" placeholder="每行一个链接&#10;https://www.gangqinpu.com/cchtml/1121785.htm" aria-describedby="link-help"></textarea>
+          <p id="link-help" class="muted">支持电脑版曲谱页和曲谱播放器</p>
+        </details>
+
+        <fieldset>
+          <legend>保存格式</legend>
+          <div class="formats">
+            <label><input id="staff" type="checkbox" checked><span>五线谱 PDF</span></label>
+            <label><input id="numbered" type="checkbox" checked><span>简谱 PDF</span></label>
+            <label><input id="midi" type="checkbox" checked><span>MIDI</span></label>
+          </div>
+        </fieldset>
+
+        <p id="notice" role="status" aria-live="polite" hidden></p>
+        <div class="actions">
+          <button id="start" class="primary" type="button" disabled>开始下载</button>
+          <button id="stop" class="secondary" type="button" hidden>停止任务</button>
+        </div>
+        <p class="hint">文件保存到下载目录 · 关闭此窗口后继续下载</p>
+      </section>
+
+      <section id="tasks" class="tasks" aria-labelledby="tasks-title" hidden>
+        <div class="task-heading">
+          <h2 id="tasks-title">下载任务</h2>
+          <span id="task-summary" class="muted" aria-live="polite"></span>
+        </div>
+        <progress id="progress" value="0" max="1" aria-label="曲谱处理进度"></progress>
+        <ol id="job-list"></ol>
+      </section>
+    </main>
+  </body>
+</html>

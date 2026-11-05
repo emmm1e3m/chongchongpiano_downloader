@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "虫虫曲谱下载器",
+  "version": "1.0.0",
+  "description": "批量收集虫虫钢琴曲谱链接，导出五线谱、简谱 PDF 与 MIDI。",
+  "minimum_chrome_version": "118",
+  "permissions": ["tabs", "storage", "downloads", "debugger"],
+  "host_permissions": [
+    "https://*.gangqinpu.com/*",
+    "http://*.gangqinpu.com/*",
+    "https://*.lzjoy.com/*",
+    "http://*.lzjoy.com/*"
+  ],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "icons": {"16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png"},
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "虫虫曲谱下载器",
+    "default_icon": {"16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png"}
+  }
+}
